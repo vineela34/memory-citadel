@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to full commits, since a tag can be moved to other code.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+          require-checksums: true
+          enable-cache: false
+      - name: Install
+        run: uv sync --extra rdf
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Type check
+        run: uv run pyright
+      - name: Test
+        run: uv run pytest --cov=memory_citadel --cov-report=term-missing
+      - name: Generated files are up to date
+        run: |
+          uv run python scripts/gen_ontology.py
+          uv run python scripts/gen_suites.py
+          git diff --exit-code ontology/predicates.ttl eval/suites
+      - name: Regression suites match the committed results
+        run: uv run python scripts/run_eval.py --check --repeats 1
+      - name: CitadelBench matches the committed results
+        run: uv run python scripts/run_bench.py --check
+      - name: Third-party benchmark matches the committed results
+        run: |
+          uv run python scripts/fetch_external.py
+          uv run python scripts/run_external_eval.py --check

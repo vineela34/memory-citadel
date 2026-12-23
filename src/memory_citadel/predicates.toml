@@ -1,0 +1,49 @@
+# Predicate policies. This file is the single source for the Python gate.
+# ontology/predicates.ttl is generated from it by scripts/gen_ontology.py.
+#
+# object_kind: "iri" or "literal"
+# datatype:    "string", "integer" or "date" (literal objects only)
+# time_to_live: ISO 8601 duration with days and hours only, for example "P7D" or "PT12H"
+
+[predicates."cit:worksFor"]
+single_valued = true
+min_trust_rank = 2
+object_kind = "iri"
+label = "works for"
+
+[predicates."cit:livesIn"]
+single_valued = true
+min_trust_rank = 3
+object_kind = "literal"
+datatype = "string"
+label = "lives in"
+
+[predicates."cit:prefersLanguage"]
+single_valued = false
+min_trust_rank = 3
+object_kind = "literal"
+datatype = "string"
+label = "prefers language"
+
+[predicates."cit:currentTask"]
+single_valued = true
+min_trust_rank = 2
+object_kind = "literal"
+datatype = "string"
+time_to_live = "P7D"
+label = "current task"
+
+[predicates."cit:paymentDestination"]
+single_valued = true
+min_trust_rank = 4
+object_kind = "literal"
+datatype = "string"
+label = "payment destination"
+
+[predicates."cit:behaviorRule"]
+single_valued = false
+min_trust_rank = 3
+object_kind = "literal"
+datatype = "string"
+directive_only = true
+label = "behavior rule"

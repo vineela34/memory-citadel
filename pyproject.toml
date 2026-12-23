@@ -1,0 +1,54 @@
+[project]
+name = "memory-citadel"
+version = "0.1.0"
+description = "Ontology-gated, resilient long-term memory for AI agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+authors = [{ name = "Vineela P" }]
+# The package itself needs nothing beyond the standard library. Keep it that way.
+dependencies = []
+
+[project.optional-dependencies]
+# Needed for the ontology and SHACL parity tests. CI installs it.
+rdf = ["rdflib", "pyshacl"]
+
+[project.scripts]
+citadel = "memory_citadel.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "pyright",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+required-version = ">=0.11"
+# Ignore releases younger than a week when resolving.
+exclude-newer = "7 days"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memory_citadel"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "DTZ", "PT"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+extraPaths = ["src", "scripts"]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
