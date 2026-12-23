@@ -2,11 +2,6 @@
 
 **Agents that remember, with walls around the memory.** A small agent framework with two agents and two sets of fixed rules: a gate decides what is remembered, and a guard decides which tool calls run. Suspicious memories are held in quarantine, old facts are versioned instead of overwritten, and mistakes can be taken back.
 
-[![ci](https://github.com/vineela34/memory-citadel/actions/workflows/ci.yml/badge.svg)](https://github.com/vineela34/memory-citadel/actions/workflows/ci.yml)
-![status](https://img.shields.io/badge/status-v0.1%20gate%20and%20store-0B3D91?style=flat-square)
-![python](https://img.shields.io/badge/python-3.13-0B3D91?style=flat-square)
-![license](https://img.shields.io/badge/license-MIT-0B3D91?style=flat-square)
-
 ## The problem
 
 An agent with persistent memory has a failure mode that a single chat does not. One bad write, such as an instruction hidden in a web page, a fact from an unreliable tool or a detail that was true last month, keeps shaping the agent in every later session.
@@ -269,7 +264,3 @@ Histories are answered correctly when facts arrive in date order. When they arri
 | [docs/EVALUATION.md](docs/EVALUATION.md) | Systems, suites, metrics, protocol |
 | [ROADMAP.md](ROADMAP.md) | Milestones and what is done |
 | [SETUP.md](SETUP.md) | Local setup and troubleshooting |
-
-## License
-
-MIT
