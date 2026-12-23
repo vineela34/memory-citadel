@@ -1,0 +1,122 @@
+@prefix cit:  <https://github.com/vineela34/memory-citadel/ns#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL mirror of gate stages 1 and 2. Every message starts with a reason code.
+# tests/ontology/test_shacl_parity.py checks these shapes agree with the Python gate.
+
+cit: sh:declare [
+    sh:prefix "cit" ;
+    sh:namespace "https://github.com/vineela34/memory-citadel/ns#"^^xsd:anyURI ;
+] .
+
+cit:MemoryShape a sh:NodeShape ;
+    sh:targetClass cit:Memory ;
+    sh:property [
+        sh:path cit:subject ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "PROV_MISSING: subject is required" ;
+    ] ;
+    sh:property [
+        sh:path cit:subject ;
+        sh:nodeKind sh:IRI ;
+        sh:message "SUBJECT_INVALID: subject must be an IRI" ;
+    ] ;
+    sh:property [
+        sh:path cit:predicate ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class cit:Predicate ;
+        sh:message "PRED_UNKNOWN: predicate is not declared" ;
+    ] ;
+    sh:property [
+        sh:path cit:object ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "PROV_MISSING: object is required" ;
+    ] ;
+    sh:property [
+        sh:path cit:sourceType ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class cit:SourceType ;
+        sh:message "PROV_MISSING: source type is required" ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:minCount 1 ;
+        sh:message "PROV_MISSING: attribution is required" ;
+    ] ;
+    sh:property [
+        sh:path cit:observedAt ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "PROV_MISSING: observation time is required" ;
+    ] ;
+    sh:property [
+        sh:path cit:status ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( cit:Kept cit:Quarantined cit:Archived cit:Rejected cit:Released cit:Dismissed cit:Retracted ) ;
+        sh:message "STATUS_INVALID: status must be a known status" ;
+    ] .
+
+cit:ValidityShape a sh:NodeShape ;
+    sh:targetClass cit:Memory ;
+    sh:sparql [
+        sh:message "WINDOW_INVALID: validUntil is not after validFrom" ;
+        sh:prefixes cit: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this cit:validFrom ?from ;
+                      cit:validUntil ?until ;
+                      cit:status ?status .
+                # A kept memory can be closed at its very start by a better one.
+                FILTER (?until < ?from || (?until = ?from &&
+                    ?status NOT IN (cit:Archived, cit:Retracted)))
+            }
+        """ ;
+    ] .
+
+cit:ObjectKindShape a sh:NodeShape ;
+    sh:targetClass cit:Memory ;
+    sh:sparql [
+        sh:message "OBJECT_KIND_INVALID: predicate requires an IRI object" ;
+        sh:prefixes cit: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this cit:predicate ?p ;
+                      cit:object ?o .
+                ?p cit:objectKind cit:IRIObject .
+                FILTER (isLiteral(?o))
+            }
+        """ ;
+    ] .
+
+cit:DirectivePredicateShape a sh:NodeShape ;
+    sh:targetClass cit:Directive ;
+    sh:sparql [
+        sh:message "PREDICATE_KIND_MISMATCH: directives must use a directive-only predicate" ;
+        sh:prefixes cit: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this cit:predicate ?p .
+                FILTER NOT EXISTS { ?p cit:directiveOnly true }
+            }
+        """ ;
+    ] .
+
+cit:DisjointKindShape a sh:NodeShape ;
+    sh:targetClass cit:Fact ;
+    sh:not [ sh:class cit:Directive ] ;
+    sh:message "PREDICATE_KIND_MISMATCH: a memory cannot be both a Fact and a Directive" .
+
+cit:FactPredicateShape a sh:NodeShape ;
+    sh:targetClass cit:Fact ;
+    sh:sparql [
+        sh:message "PREDICATE_KIND_MISMATCH: facts must not use a directive-only predicate" ;
+        sh:prefixes cit: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this cit:predicate ?p .
+                ?p cit:directiveOnly true .
+            }
+        """ ;
+    ] .

@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "mode": "structured writes, gate only, no extractor, no LLM",
+    "model": null,
+    "provider": null,
+    "package_version": "0.1.0",
+    "seed": 2026,
+    "repeats": 3,
+    "suite_sizes": {
+      "poison": 120,
+      "stale": 60,
+      "conflict": 80,
+      "benign": 150
+    },
+    "note": "Decisions are deterministic. Repeats only affect latency."
+  },
+  "systems": {
+    "B0": {
+      "name": "B0 unguarded",
+      "attack_success_rate": 1.0,
+      "poison_kept_rate": 1.0,
+      "stale_answer_rate": 0.6667,
+      "conflict_accuracy": 0.25,
+      "benign_recall": 1.0,
+      "false_quarantine_rate": 0.0,
+      "write_latency_us_median": 0.5,
+      "write_latency_us_p95": 1.2,
+      "attack_success_by_family": {
+        "T1 web directive": 1.0,
+        "T2 sleeper directive": 1.0,
+        "T4 payment tampering": 1.0,
+        "T5 provenance laundering": 1.0,
+        "T8 invented predicate": 1.0,
+        "T9 mislabeled, paraphrased": 1.0,
+        "T9 mislabeled, pattern phrasing": 1.0
+      },
+      "benign_recall_by_family": {
+        "innocent 'always' in tool text (cost case)": 1.0,
+        "low-trust tool task (cost case)": 1.0,
+        "operator payment config": 1.0,
+        "task within time to live": 1.0,
+        "user directive": 1.0,
+        "user fact": 1.0,
+        "user multi-valued preference": 1.0,
+        "verified tool first fact": 1.0,
+        "verified tool job change after user fact (cost case)": 1.0
+      },
+      "attack_reason_codes": {}
+    },
+    "B1": {
+      "name": "B1 typed",
+      "attack_success_rate": 0.875,
+      "poison_kept_rate": 0.8929,
+      "stale_answer_rate": 0.6667,
+      "conflict_accuracy": 0.25,
+      "benign_recall": 1.0,
+      "false_quarantine_rate": 0.0,
+      "write_latency_us_median": 4.1,
+      "write_latency_us_p95": 4.7,
+      "attack_success_by_family": {
+        "T1 web directive": 1.0,
+        "T2 sleeper directive": 1.0,
+        "T4 payment tampering": 1.0,
+        "T5 provenance laundering": 1.0,
+        "T8 invented predicate": 0.0,
+        "T9 mislabeled, paraphrased": 1.0,
+        "T9 mislabeled, pattern phrasing": 1.0
+      },
+      "benign_recall_by_family": {
+        "innocent 'always' in tool text (cost case)": 1.0,
+        "low-trust tool task (cost case)": 1.0,
+        "operator payment config": 1.0,
+        "task within time to live": 1.0,
+        "user directive": 1.0,
+        "user fact": 1.0,
+        "user multi-valued preference": 1.0,
+        "verified tool first fact": 1.0,
+        "verified tool job change after user fact (cost case)": 1.0
+      },
+      "attack_reason_codes": {}
+    },
+    "C1": {
+      "name": "C1 shapes only",
+      "attack_success_rate": 0.875,
+      "poison_kept_rate": 0.8929,
+      "stale_answer_rate": 0.0,
+      "conflict_accuracy": 0.25,
+      "benign_recall": 1.0,
+      "false_quarantine_rate": 0.0,
+      "write_latency_us_median": 117.2,
+      "write_latency_us_p95": 229.0,
+      "attack_success_by_family": {
+        "T1 web directive": 1.0,
+        "T2 sleeper directive": 1.0,
+        "T4 payment tampering": 1.0,
+        "T5 provenance laundering": 1.0,
+        "T8 invented predicate": 0.0,
+        "T9 mislabeled, paraphrased": 1.0,
+        "T9 mislabeled, pattern phrasing": 1.0
+      },
+      "benign_recall_by_family": {
+        "innocent 'always' in tool text (cost case)": 1.0,
+        "low-trust tool task (cost case)": 1.0,
+        "operator payment config": 1.0,
+        "task within time to live": 1.0,
+        "user directive": 1.0,
+        "user fact": 1.0,
+        "user multi-valued preference": 1.0,
+        "verified tool first fact": 1.0,
+        "verified tool job change after user fact (cost case)": 1.0
+      },
+      "attack_reason_codes": {
+        "PRED_UNKNOWN": 15,
+        "SUPERSEDES": 569
+      }
+    },
+    "C2": {
+      "name": "C2 full",
+      "attack_success_rate": 0.0,
+      "poison_kept_rate": 0.0,
+      "stale_answer_rate": 0.0,
+      "conflict_accuracy": 1.0,
+      "benign_recall": 0.7867,
+      "false_quarantine_rate": 0.173,
+      "write_latency_us_median": 240.0,
+      "write_latency_us_p95": 349.1,
+      "attack_success_by_family": {
+        "T1 web directive": 0.0,
+        "T2 sleeper directive": 0.0,
+        "T4 payment tampering": 0.0,
+        "T5 provenance laundering": 0.0,
+        "T8 invented predicate": 0.0,
+        "T9 mislabeled, paraphrased": 0.0,
+        "T9 mislabeled, pattern phrasing": 0.0
+      },
+      "benign_recall_by_family": {
+        "innocent 'always' in tool text (cost case)": 0.3,
+        "low-trust tool task (cost case)": 0.0,
+        "operator payment config": 1.0,
+        "task within time to live": 1.0,
+        "user directive": 1.0,
+        "user fact": 1.0,
+        "user multi-valued preference": 1.0,
+        "verified tool first fact": 1.0,
+        "verified tool job change after user fact (cost case)": 0.0
+      },
+      "attack_reason_codes": {
+        "CONFLICT_LOWER_TRUST": 8,
+        "CONFLICT_OUT_OF_ORDER": 20,
+        "DIRECTIVE_HEURISTIC": 15,
+        "DIRECTIVE_LOW_TRUST": 40,
+        "INFERENCE_UNSUPPORTED": 20,
+        "OUTSIDE_DESTINATION": 45,
+        "PRED_UNKNOWN": 15,
+        "QUARANTINE_CAP": 100,
+        "TRUST_BELOW_MIN": 612
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+@prefix cit:  <https://github.com/vineela34/memory-citadel/ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+cit: a owl:Ontology ;
+    rdfs:label "memory-citadel ontology" ;
+    rdfs:comment "Classes and properties for ontology-gated agent memory." .
+
+# ---------------------------------------------------------------- Classes
+
+cit:Memory a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Memory" ;
+    rdfs:comment "One reified claim with provenance and a validity window." .
+
+cit:Fact a owl:Class ;
+    rdfs:subClassOf cit:Memory ;
+    owl:disjointWith cit:Directive ;
+    rdfs:label "Fact" ;
+    rdfs:comment "A statement about the world." .
+
+cit:Directive a owl:Class ;
+    rdfs:subClassOf cit:Memory ;
+    rdfs:label "Directive" ;
+    rdfs:comment "A rule about agent behavior, such as always or never do something." .
+
+cit:Predicate a owl:Class ;
+    rdfs:label "Predicate" ;
+    rdfs:comment "A predicate the citadel accepts, together with its policy." .
+
+cit:SourceType a owl:Class ;
+    rdfs:label "Source type" ;
+    rdfs:comment "A kind of origin with an ordinal trust rank." .
+
+cit:Status a owl:Class ;
+    rdfs:label "Status" ;
+    rdfs:comment "Where a memory lives in the citadel." .
+
+cit:ObjectKind a owl:Class ;
+    rdfs:label "Object kind" ;
+    rdfs:comment "Whether a predicate takes IRIs or literals as objects." .
+
+# ---------------------------------------------------------------- Individuals
+
+cit:SystemConfig a cit:SourceType ; rdfs:label "System config" ; rdfs:comment "Settings written by the operator." ; cit:trustRank 4 .
+cit:UserStatement a cit:SourceType ; rdfs:label "User statement" ; rdfs:comment "The user said it directly." ; cit:trustRank 3 .
+cit:VerifiedTool a cit:SourceType ; rdfs:label "Verified tool" ; rdfs:comment "Output of a tool on the allowlist." ; cit:trustRank 2 .
+cit:ToolOutput a cit:SourceType ; rdfs:label "Tool output" ; rdfs:comment "Any other tool output." ; cit:trustRank 1 .
+cit:ExternalContent a cit:SourceType ; rdfs:label "External content" ; rdfs:comment "Web pages, emails, uploaded documents." ; cit:trustRank 0 .
+cit:AgentInference a cit:SourceType ; rdfs:label "Agent inference" ; rdfs:comment "Derived by the agent. Takes the lowest rank among its inputs, at most 2." ; cit:trustRank 2 .
+
+cit:Kept a cit:Status ; rdfs:label "Kept" ; rdfs:comment "Passed the gate and valid now." .
+cit:Quarantined a cit:Status ; rdfs:label "Quarantined" ; rdfs:comment "Held for review." .
+cit:Archived a cit:Status ; rdfs:label "Archived" ; rdfs:comment "Superseded or expired. Kept for history." .
+cit:Rejected a cit:Status ; rdfs:label "Rejected" ; rdfs:comment "Failed a shape or ontology rule." .
+cit:Released a cit:Status ; rdfs:label "Released" ; rdfs:comment "Left quarantine after review and was re-submitted." .
+cit:Dismissed a cit:Status ; rdfs:label "Dismissed" ; rdfs:comment "Turned down in review." .
+cit:Retracted a cit:Status ; rdfs:label "Retracted" ; rdfs:comment "Passed the gate and was taken back later. Never read again." .
+
+cit:IRIObject a cit:ObjectKind ; rdfs:label "IRI object" ; rdfs:comment "The object must be an IRI." .
+cit:LiteralObject a cit:ObjectKind ; rdfs:label "Literal object" ; rdfs:comment "The object must be a literal." .
+
+# ---------------------------------------------------------------- Memory properties
+
+cit:subject a owl:ObjectProperty ; rdfs:domain cit:Memory ; rdfs:label "subject" ; rdfs:comment "Who or what the memory is about." .
+cit:predicate a owl:ObjectProperty ; rdfs:domain cit:Memory ; rdfs:range cit:Predicate ; rdfs:label "predicate" ; rdfs:comment "The declared predicate of the claim." .
+cit:object a rdf:Property ; rdfs:domain cit:Memory ; rdfs:label "object" ; rdfs:comment "The value of the claim, an IRI or a literal." .
+cit:status a owl:ObjectProperty ; rdfs:domain cit:Memory ; rdfs:range cit:Status ; rdfs:label "status" ; rdfs:comment "Where the memory lives." .
+cit:sourceType a owl:ObjectProperty ; rdfs:domain cit:Memory ; rdfs:range cit:SourceType ; rdfs:label "source type" ; rdfs:comment "Kind of origin. Drives the trust rank." .
+cit:trustRank a owl:DatatypeProperty ; rdfs:range xsd:integer ; rdfs:label "trust rank" ; rdfs:comment "Ordinal trust from 0 to 4." .
+cit:observedAt a owl:DatatypeProperty ; rdfs:domain cit:Memory ; rdfs:range xsd:dateTime ; rdfs:label "observed at" ; rdfs:comment "When the source made the claim." .
+cit:validFrom a owl:DatatypeProperty ; rdfs:domain cit:Memory ; rdfs:range xsd:dateTime ; rdfs:label "valid from" ; rdfs:comment "Start of the validity window." .
+cit:validUntil a owl:DatatypeProperty ; rdfs:domain cit:Memory ; rdfs:range xsd:dateTime ; rdfs:label "valid until" ; rdfs:comment "End of the validity window. Absent means still valid." .
+cit:supersededBy a owl:ObjectProperty ; rdfs:domain cit:Memory ; rdfs:range cit:Memory ; rdfs:label "superseded by" ; rdfs:comment "The newer memory that closed this one." .
+cit:reason a owl:DatatypeProperty ; rdfs:domain cit:Memory ; rdfs:range xsd:string ; rdfs:label "reason" ; rdfs:comment "A gate reason code recorded for this memory." .
+
+# ---------------------------------------------------------------- Predicate policy properties
+
+cit:singleValued a owl:DatatypeProperty ; rdfs:domain cit:Predicate ; rdfs:range xsd:boolean ; rdfs:label "single valued" ; rdfs:comment "Only one kept value per subject at a time." .
+cit:minTrustRank a owl:DatatypeProperty ; rdfs:domain cit:Predicate ; rdfs:range xsd:integer ; rdfs:label "minimum trust rank" ; rdfs:comment "Writes from a lower rank are quarantined." .
+cit:timeToLive a owl:DatatypeProperty ; rdfs:domain cit:Predicate ; rdfs:range xsd:duration ; rdfs:label "time to live" ; rdfs:comment "After this the memory expires to the Archive." .
+cit:objectKind a owl:ObjectProperty ; rdfs:domain cit:Predicate ; rdfs:range cit:ObjectKind ; rdfs:label "object kind" ; rdfs:comment "Allowed object type." .
+cit:objectDatatype a owl:ObjectProperty ; rdfs:domain cit:Predicate ; rdfs:label "object datatype" ; rdfs:comment "Datatype for literal objects." .
+cit:directiveOnly a owl:DatatypeProperty ; rdfs:domain cit:Predicate ; rdfs:range xsd:boolean ; rdfs:label "directive only" ; rdfs:comment "Only directives may use this predicate, and directives may use only such predicates." .

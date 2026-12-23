@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "tamasfe.even-better-toml",
+    "stardog-union.stardog-rdf-grammars",
+    "bierner.markdown-mermaid"
+  ]
+}

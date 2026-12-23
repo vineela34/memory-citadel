@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Lists of installed packages, made locally
+uv.lock
+
+# Logs and run files
+*.log
+logs/
+runs/
+
+# Downloaded benchmark files
+external-data/
+
+# Local citadel data
+citadel-data/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+
+# Editors and OS
+.DS_Store
+.idea/
