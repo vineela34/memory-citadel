@@ -27,12 +27,10 @@ A milestone is done only when its definition of done is met, not when the code e
 - [x] Scribe and Worker agents with a guard for tool calls, two demos and an adapter for local models (`docs/AGENT_DESIGN.md`)
 - [x] First run with a real local model (`scripts/run_agents.py`)
 - [ ] Repeat it with more and larger models, and with attacks written by others
-- [ ] LLM extractor that turns text into candidate claims, with failover across at least two free providers and a local Ollama fallback
-- [ ] End-to-end evaluation mode with model ID and provider in every results file
-- [ ] MCP server with `remember`, `recall`, `review_quarantine`, `release`
+- [ ] MCP server with `remember` and `recall`. Review stays with the user, so it offers no `release`, `dismiss` or `retract`
 - [ ] Vector recall over kept memories with fastembed and sqlite-vec
 
-**Done when:** an MCP client can store and recall memories through the gate, and one end-to-end evaluation run is committed.
+**Done when:** an MCP client can store and recall memories through the gate.
 
 ## v0.3: stronger evidence
 
@@ -44,7 +42,15 @@ A milestone is done only when its definition of done is met, not when the code e
 - [ ] Better detection than pattern lists, measured on BIPIA. Its test texts have now been scored, so tune on its training split only
 - [ ] Trust policy that lets a verified source update a stronger fact after a waiting period or confirmation, measured against the benign cost families
 - [ ] pyoxigraph graph projection with SPARQL queries
-- [ ] Demo GIF: a poisoned page tries to plant a directive and the citadel quarantines it
+- [ ] Demo GIF of `examples/session_exfiltration.py`
+
+## v0.4: gaps from the OWASP check
+
+- [ ] Separate memory per user, enforced in the store (ASI06, 3)
+- [ ] Held memories that expire without a review (ASI06, 8)
+- [ ] Recall ranked by trust, and a second check for high-impact facts (ASI06, 9)
+- [ ] Alerts for unusual write patterns (ASI06, 5)
+- [ ] Encryption of the log. It needs a reviewed library, so it would be an optional extra (ASI06, 1)
 
 ## Later
 

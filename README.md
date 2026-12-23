@@ -241,15 +241,23 @@ Histories are answered correctly when facts arrive in date order. When they arri
 
 **Limits of this evaluation.** It tests the memory layer only, not an end-to-end agent. The third-party data covers injected text, not attacks designed for memory systems. The samples are small, so a few cases more or less would move the percentages. CitadelBench comes from the same project as the gate, so outside results on it would be worth more than these. The older template suites, which the gate now passes almost completely, serve as regression tests only ([results](eval/results/gate-structured.md)).
 
-## What is built and what is not
+## Checked against OWASP
 
-| Built in v0.1 | Not yet |
-|---|---|
-| Scribe and Worker agents, tool guard, local model adapter, 4-stage gate | Results for more and larger language models |
-| SQLite Watch log, rebuildable projection, `as_of` reads | Vector recall (fastembed, sqlite-vec) |
-| Quarantine, release, dismiss, retract, time to live, sweep | MCP server |
-| OWL ontology, SHACL shapes, Turtle export | pyoxigraph graph projection |
-| T1 to T15 attack tests, CitadelBench, third-party data | Benchmarks made for memory poisoning |
+OWASP gives nine recommendations for [Memory and Context Poisoning (ASI06)](https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/). This is a self-assessment and not a certification.
+
+| Recommendation | Status | In this project |
+|---|---|---|
+| 1. Encryption and least privilege | Not yet | Files are private to their owner. The contents are not encrypted |
+| 2. Check every memory write, with rules and AI | Partly | Fixed rules check every write. AI is left out on purpose, since held text could persuade it |
+| 3. Separate users and domains | Not yet | Made for one user. Several users need one data directory each |
+| 4. Curated sources, limited retention | Partly | Each predicate sets the trust it needs. Only some facts expire |
+| 5. Provenance and anomaly detection | Partly | Every memory has a source, and floods are capped. Unusual patterns are not detected |
+| 6. Do not trust the agent's own output | Covered | Conclusions get the trust of their weakest input and end together with it |
+| 7. Adversarial tests, rollback, human review | Covered | Quarantine, versioned history, `retract`, a hostile model in the tests, approval for risky calls |
+| 8. Expire unverified memory | Partly | Unverified memory is never used, but it stays in quarantine until reviewed |
+| 9. Weight recall by trust, two checks for high impact | Partly | Payment details need the operator. Recall shows the source but does not rank by trust |
+
+The gaps are on the [roadmap](ROADMAP.md).
 
 ## Documentation
 
