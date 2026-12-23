@@ -29,18 +29,11 @@ It is documented in real products, not only in papers:
 
 ## The idea
 
-Treat memory like a fortified city.
+Two language model agents do the work, and two sets of fixed rules decide what they may remember and what they may do.
 
-```mermaid
-flowchart LR
-  W["Write request<br/>(claim + provenance)"] --> G{"Gate<br/>4 deterministic stages"}
-  G -->|passes| K["Keep<br/>trusted, current memory"]
-  G -->|suspicious| Q["Quarantine<br/>held for review"]
-  G -->|invalid| R["Rejected"]
-  K -->|superseded or expired| A["Archive<br/>versioned history"]
-  G -.-> L["Watch<br/>append-only event log"]
-  K --> RD["Read<br/>current facts + provenance"]
-```
+![The Crew labels each text with its source, the Scribe turns it into claims, and the gate keeps, holds or rejects them. The Worker recalls kept memories, and the guard checks every tool call.](docs/figures/architecture.svg)
+
+The gate checks every write in stages:
 
 | Stage | Checks | Outcome on failure |
 |---|---|---|

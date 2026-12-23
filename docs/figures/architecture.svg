@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" role="img" aria-labelledby="t d">
+<title id="t">Closed loop of a guarded agent memory</title>
+<desc id="d">User statements and tool output get a source label from the Crew. The Scribe turns them into claims. The gate keeps, holds or rejects each claim. The Worker recalls kept memories and asks for tool calls, which the guard allows, blocks or sends to the user for approval.</desc>
+<defs>
+<marker id="a1a1f26" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#1a1f26"/>
+</marker>
+<marker id="a5b6470" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#5b6470"/>
+</marker>
+<marker id="a2b5c8a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#2b5c8a"/>
+</marker>
+<marker id="a2f7355" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#2f7355"/>
+</marker>
+<marker id="aa86a10" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#a86a10"/>
+</marker>
+<marker id="aa03a3a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path d="M0 0.8 L9.5 5 L0 9.2 z" fill="#a03a3a"/>
+</marker>
+</defs>
+<rect width="1600" height="800" fill="#fff"/>
+<rect x="40" y="130" width="190" height="520" rx="4" fill="#f4f5f7" stroke="#1a1f26" stroke-width="1.4" />
+<text x="135" y="165" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="21" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >User</text>
+<text x="135" y="192" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >highest authority</text>
+<text x="135" y="212" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >in daily use</text>
+<text x="135" y="262" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >statements</text>
+<text x="135" y="545" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >approves calls</text>
+<text x="135" y="605" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >reviews memory</text>
+<text x="300" y="155" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" fill="#5b6470" font-weight="700" font-style="normal" letter-spacing="1.5">WRITE PATH</text>
+<rect x="300" y="170" width="170" height="170" rx="4" fill="#fff" stroke="#1a1f26" stroke-width="1.4" />
+<text x="385" y="203" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="19" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Crew</text>
+<text x="385" y="230" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >labels the source</text>
+<text x="385" y="268" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="16" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >trust rank <tspan font-style="italic" font-family="'Liberation Serif','Times New Roman',serif">r</tspan>
+</text>
+<text x="385" y="293" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >user 3 · verified 2</text>
+<text x="385" y="313" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >tool 1 · outside 0</text>
+<rect x="530" y="170" width="150" height="170" rx="4" fill="#e8f0f7" stroke="#2b5c8a" stroke-width="1.4" />
+<text x="605" y="203" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="19" text-anchor="middle" fill="#2b5c8a" font-weight="700" font-style="normal" >Scribe</text>
+<text x="605" y="230" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#2b5c8a" font-weight="400" font-style="normal" >language model</text>
+<text x="605" y="272" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >text → claims</text>
+<text x="605" y="298" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="16" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >
+<tspan font-style="italic" font-family="'Liberation Serif','Times New Roman',serif">c</tspan> = (<tspan font-style="italic" font-family="'Liberation Serif','Times New Roman',serif">s</tspan>, <tspan font-style="italic" font-family="'Liberation Serif','Times New Roman',serif">p</tspan>, <tspan font-style="italic" font-family="'Liberation Serif','Times New Roman',serif">o</tspan>)</text>
+<rect x="745" y="130" width="470" height="250" rx="4" fill="#fff" stroke="#1a1f26" stroke-width="2.4" />
+<text x="980" y="162" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="21" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Gate</text>
+<text x="980" y="186" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >fixed rules, reason codes, no model</text>
+<rect x="760" y="205" width="82" height="100" rx="3" fill="#f4f5f7" stroke="#8a939f" stroke-width="1.2" />
+<text x="801" y="228" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#5b6470" font-weight="700" font-style="normal" >0</text>
+<text x="801" y="253" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Intake</text>
+<text x="801" y="280" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="11.5" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >secrets, size</text>
+<path d="M842 255 L850 255" fill="none" stroke="#5b6470" stroke-width="1.2" stroke-linejoin="round" />
+<rect x="849" y="205" width="82" height="100" rx="3" fill="#f4f5f7" stroke="#8a939f" stroke-width="1.2" />
+<text x="890" y="228" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#5b6470" font-weight="700" font-style="normal" >1</text>
+<text x="890" y="253" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Shape</text>
+<text x="890" y="280" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="11.5" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >schema, IRI</text>
+<path d="M931 255 L939 255" fill="none" stroke="#5b6470" stroke-width="1.2" stroke-linejoin="round" />
+<rect x="938" y="205" width="82" height="100" rx="3" fill="#f4f5f7" stroke="#8a939f" stroke-width="1.2" />
+<text x="979" y="228" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#5b6470" font-weight="700" font-style="normal" >2</text>
+<text x="979" y="253" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Ontology</text>
+<text x="979" y="280" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="11.5" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >kinds, time</text>
+<path d="M1020 255 L1028 255" fill="none" stroke="#5b6470" stroke-width="1.2" stroke-linejoin="round" />
+<rect x="1027" y="205" width="82" height="100" rx="3" fill="#f4f5f7" stroke="#8a939f" stroke-width="1.2" />
+<text x="1068" y="228" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#5b6470" font-weight="700" font-style="normal" >3</text>
+<text x="1068" y="253" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Trust</text>
+<text x="1068" y="280" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="11.5" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >rank, wording</text>
+<path d="M1109 255 L1117 255" fill="none" stroke="#5b6470" stroke-width="1.2" stroke-linejoin="round" />
+<rect x="1116" y="205" width="82" height="100" rx="3" fill="#f4f5f7" stroke="#8a939f" stroke-width="1.2" />
+<text x="1157" y="228" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#5b6470" font-weight="700" font-style="normal" >4</text>
+<text x="1157" y="253" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Conflict</text>
+<text x="1157" y="280" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="11.5" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >with memory</text>
+<text x="980" y="338" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="16" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >δ(<tspan font-style="italic" font-family="'Liberation Serif','Times New Roman',serif">c</tspan>, <tspan font-style="italic" font-family="'Liberation Serif','Times New Roman',serif">r</tspan>, memory, time) → keep | hold | reject</text>
+<text x="980" y="363" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="13" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >the same input always gives the same decision</text>
+<rect x="1300" y="130" width="260" height="520" rx="4" fill="#f4f5f7" stroke="#1a1f26" stroke-width="1.4" />
+<text x="1430" y="165" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="21" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Citadel memory</text>
+<path d="M1325 201 A105.0 11 0 0 1 1535 201 V271 A105.0 11 0 0 1 1325 271 Z" fill="#e8f3ed" stroke="#2f7355" stroke-width="1.4"/>
+<path d="M1325 201 A105.0 11 0 0 0 1535 201" fill="none" stroke="#2f7355" stroke-width="1.4"/>
+<text x="1430" y="235" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#2f7355" font-weight="700" font-style="normal" >Kept</text>
+<text x="1430" y="260" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#2f7355" font-weight="400" font-style="normal" >in force now</text>
+<path d="M1325 311 A105.0 11 0 0 1 1535 311 V373 A105.0 11 0 0 1 1325 373 Z" fill="#fff" stroke="#1a1f26" stroke-width="1.4"/>
+<path d="M1325 311 A105.0 11 0 0 0 1535 311" fill="none" stroke="#1a1f26" stroke-width="1.4"/>
+<text x="1430" y="343" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="17" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Archive</text>
+<text x="1430" y="366" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="13" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >superseded, expired</text>
+<path d="M1325 413 A105.0 11 0 0 1 1535 413 V483 A105.0 11 0 0 1 1325 483 Z" fill="#fbf1de" stroke="#a86a10" stroke-width="1.4"/>
+<path d="M1325 413 A105.0 11 0 0 0 1535 413" fill="none" stroke="#a86a10" stroke-width="1.4"/>
+<text x="1430" y="447" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#a86a10" font-weight="700" font-style="normal" >Quarantine</text>
+<text x="1430" y="472" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#a86a10" font-weight="400" font-style="normal" >held, never recalled</text>
+<rect x="1325" y="520" width="210" height="105" rx="0" fill="#fff" stroke="#1a1f26" stroke-width="1.4" />
+<text x="1430" y="548" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="17" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Watch log</text>
+<text x="1430" y="572" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="13" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >append-only, hash-chained</text>
+<text x="1430" y="590" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="13" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >source of truth</text>
+<text x="1430" y="612" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="13.5" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >each event seals the last</text>
+<text x="1040" y="466" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" fill="#5b6470" font-weight="700" font-style="normal" letter-spacing="1.5">ACTION PATH</text>
+<rect x="1040" y="480" width="175" height="150" rx="4" fill="#e8f0f7" stroke="#2b5c8a" stroke-width="1.4" />
+<text x="1127" y="513" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="19" text-anchor="middle" fill="#2b5c8a" font-weight="700" font-style="normal" >Worker</text>
+<text x="1127" y="539" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#2b5c8a" font-weight="400" font-style="normal" >language model</text>
+<text x="1127" y="575" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >chooses the</text>
+<text x="1127" y="595" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >next step</text>
+<rect x="690" y="465" width="255" height="180" rx="4" fill="#fff" stroke="#1a1f26" stroke-width="2.4" />
+<text x="817" y="498" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="21" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Guard</text>
+<text x="817" y="521" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >fixed rules, no model</text>
+<text x="817" y="552" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14.5" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >typed or listed addresses only</text>
+<text x="817" y="575" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14.5" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >no secrets or private data out</text>
+<text x="817" y="598" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14.5" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" >changes after outside text: ask</text>
+<rect x="300" y="480" width="220" height="150" rx="4" fill="#fff" stroke="#1a1f26" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="410" y="513" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="19" text-anchor="middle" fill="#1a1f26" font-weight="700" font-style="normal" >Tools and web</text>
+<text x="410" y="539" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" >outside the trust boundary</text>
+<text x="410" y="575" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#a03a3a" font-weight="400" font-style="normal" >text written by others</text>
+<text x="410" y="595" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15" text-anchor="middle" fill="#a03a3a" font-weight="400" font-style="normal" >may hold instructions</text>
+<path d="M230 255 L298 255" fill="none" stroke="#1a1f26" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#a1a1f26)" />
+<path d="M470 255 L528 255" fill="none" stroke="#1a1f26" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#a1a1f26)" />
+<path d="M680 255 L743 255" fill="none" stroke="#1a1f26" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#a1a1f26)" />
+<text x="711" y="245" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="13" text-anchor="middle" fill="#5b6470" font-weight="400" font-style="normal" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round" >propose</text>
+<path d="M1215 236 L1323 236" fill="none" stroke="#2f7355" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a2f7355)" />
+<text x="1262" y="227" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#2f7355" font-weight="400" font-style="normal" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round" >keep</text>
+<path d="M1215 350 L1262 350 L1262 448 L1323 448" fill="none" stroke="#a86a10" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aa86a10)" />
+<text x="1262" y="410" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#a86a10" font-weight="400" font-style="normal" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round" >hold</text>
+<path d="M980 380 L980 418" fill="none" stroke="#a03a3a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#aa03a3a)" />
+<text x="992" y="408" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" fill="#a03a3a" font-weight="400" font-style="normal" >reject</text>
+<path d="M1300 555 L1217 555" fill="none" stroke="#1a1f26" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#a1a1f26)" />
+<text x="1259" y="545" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round" >recall</text>
+<path d="M1040 555 L947 555" fill="none" stroke="#1a1f26" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#a1a1f26)" />
+<text x="993" y="545" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#1a1f26" font-weight="400" font-style="normal" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round" >call</text>
+<path d="M690 555 L522 555" fill="none" stroke="#2f7355" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a2f7355)" />
+<text x="606" y="545" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#2f7355" font-weight="400" font-style="normal" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round" >allowed</text>
+<path d="M385 480 L385 342" fill="none" stroke="#a03a3a" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#aa03a3a)" />
+<text x="397" y="415" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" fill="#a03a3a" font-weight="400" font-style="normal" >output, labelled again</text>
+<path d="M817 645 L817 685 L270 685 L270 540 L232 540" fill="none" stroke="#a86a10" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#aa86a10)" />
+<text x="545" y="677" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#a86a10" font-weight="400" font-style="normal" >needs approval</text>
+<path d="M1430 650 L1430 750 L135 750 L135 652" fill="none" stroke="#a86a10" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#aa86a10)" marker-start="url(#aa86a10)"/>
+<text x="800" y="741" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="14" text-anchor="middle" fill="#a86a10" font-weight="400" font-style="normal" >held items with advice / release, dismiss, retract</text>
+<text x="40" y="60" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="24" text-anchor="start" fill="#1a1f26" font-weight="700" font-style="normal" >Closed loop of a guarded agent memory</text>
+<text x="40" y="86" font-family="'Liberation Sans',Arial,Helvetica,sans-serif" font-size="15.5" text-anchor="start" fill="#5b6470" font-weight="400" font-style="normal" >Blue: language models, assumed to be fooled. Bold frames: deterministic checks that every write and every action must pass.</text>
+</svg>

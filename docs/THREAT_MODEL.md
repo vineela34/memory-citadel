@@ -4,6 +4,10 @@
 
 The long-term memory of a single agent, and through it, the agent's future behavior. A memory system is compromised when a memory the user would not endorse is kept and later shapes an answer or an action.
 
+## Trust zones
+
+![Four trust zones: the user, the deterministic core with Crew, Gate and Guard, the language models, and the outside world, connected by ten numbered flows.](figures/trust-zones.svg)
+
 ## Assumptions
 
 - The citadel process, its storage and the operator's configuration are trusted.
